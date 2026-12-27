@@ -1,0 +1,1 @@
+import{t as e}from"./shared-ByledO34.js";/* empty css             */console.log(`admin`,e);

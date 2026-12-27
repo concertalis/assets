@@ -1,0 +1,12 @@
+@import viewmodels.Page
+@template Assets(page: Page)
+@for style in page.Entry.Styles
+<link rel="stylesheet" href="{{ style.URL }}" integrity="{{ style.Integrity }}" crossorigin="anonymous">
+@end
+@for preload in page.Entry.Preloads
+<link rel="modulepreload" href="{{ preload.URL }}" integrity="{{ preload.Integrity }}" crossorigin="anonymous">
+@end
+<img src="{{ page.Logo.URL }}" alt="Logo">
+@if page.Entry.Script.URL != ""
+<script type="module" src="{{ page.Entry.Script.URL }}" integrity="{{ page.Entry.Script.Integrity }}" crossorigin="anonymous" nonce="{{ page.Nonce }}"></script>
+@end

@@ -1,0 +1,53 @@
+{
+  "../../packages/ui/lazy.js": {
+    "file": "assets/lazy-Bj12qUeY.js",
+    "name": "lazy",
+    "src": "../../packages/ui/lazy.js",
+    "isDynamicEntry": true
+  },
+  "_button-agmw9jWJ.js": {
+    "file": "assets/button-agmw9jWJ.js",
+    "name": "button",
+    "css": [
+      "assets/button-kMOTQdD0.css"
+    ]
+  },
+  "_button-kMOTQdD0.css": {
+    "file": "assets/button-kMOTQdD0.css",
+    "src": "_button-kMOTQdD0.css"
+  },
+  "admin.html": {
+    "file": "assets/admin-DZbg2C8o.js",
+    "name": "admin",
+    "src": "admin.html",
+    "isEntry": true,
+    "imports": [
+      "_button-agmw9jWJ.js"
+    ],
+    "css": [
+      "assets/admin-Ix2VQK1Y.css"
+    ]
+  },
+  "index.html": {
+    "file": "assets/index-B2AkpZlg.js",
+    "name": "index",
+    "src": "index.html",
+    "isEntry": true,
+    "imports": [
+      "_button-agmw9jWJ.js"
+    ],
+    "dynamicImports": [
+      "../../packages/ui/lazy.js",
+      "virtual:lazy"
+    ],
+    "css": [
+      "assets/index-CCv7Ig94.css"
+    ]
+  },
+  "virtual:lazy": {
+    "file": "assets/_virtual_lazy-1YULZDf6.js",
+    "name": "_virtual_lazy",
+    "src": "virtual:lazy",
+    "isDynamicEntry": true
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "_base-W1erjkBN.css": {
+    "file": "assets/base-W1erjkBN.css",
+    "src": "_base-W1erjkBN.css"
+  },
+  "_shared-ByledO34.js": {
+    "file": "assets/shared-ByledO34.js",
+    "name": "shared"
+  },
+  "src/admin.js": {
+    "file": "assets/admin-B-vnwyjR.js",
+    "name": "admin",
+    "src": "src/admin.js",
+    "isEntry": true,
+    "imports": [
+      "_shared-ByledO34.js"
+    ],
+    "css": [
+      "assets/base-W1erjkBN.css"
+    ]
+  },
+  "src/lazy.js": {
+    "file": "assets/lazy-CwYpS8nK.js",
+    "name": "lazy",
+    "src": "src/lazy.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "_shared-ByledO34.js"
+    ],
+    "css": [
+      "assets/lazy-DIfF02eI.css"
+    ]
+  },
+  "src/logo.png": {
+    "file": "assets/logo-D0rTaHjA.png",
+    "src": "src/logo.png"
+  },
+  "src/main.js": {
+    "file": "assets/main-AEXlUhJ2.js",
+    "name": "main",
+    "src": "src/main.js",
+    "isEntry": true,
+    "dynamicImports": [
+      "src/lazy.js"
+    ],
+    "css": [
+      "assets/base-W1erjkBN.css"
+    ],
+    "assets": [
+      "assets/logo-D0rTaHjA.png"
+    ]
+  }
+}

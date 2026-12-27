@@ -1,0 +1,1 @@
+var e=`shared`.repeat(3);export{e as t};

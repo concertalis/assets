@@ -1,0 +1,43 @@
+# Assets
+
+> Assets is a Go library that maps stable asset names from frontend build manifests to hashed files, URLs and integrity metadata. It works without the framework distribution, an LLM, MCP, a network connection or telemetry.
+
+Source and full docs: https://github.com/concertalis/assets
+
+## Status
+
+Working. The root module and its HTTP handler are implemented, and the complete example lives in `example/`. The public contract is recorded in ADR 0001.
+
+## Modules
+
+- `github.com/concertalis/assets`: manifest loading, lookups, entries, integrity, errors and the serving handler. Requires Go 1.27 or later; no third-party dependencies.
+- `github.com/concertalis/assets/example`: the complete example with `html/template`, Libretto v0.2.0 and real HTTP tests. It needs no Node install and no network at run time or in its tests.
+
+## Check and verify
+
+```sh
+xdrun ci
+```
+
+`xdrun ci` runs formatting, static analysis, linting, tests, build, security, vulnerabilities, and the docs build across all modules.
+
+## Use
+
+- Read the [guide](https://concertalis.github.io/assets/guide/) for the smallest useful program, manifest loading, names and paths, base URLs, entries, integrity, the serving handler, mounting patterns and deployment.
+- Start from the runnable examples in `example_test.go` and the complete program in `example/`.
+- Resolve every name the application uses at startup and fail startup on lookup or `Handler` errors.
+
+## Know what it does not do
+
+- No Vite development server, no build tool, no folder scanner and no second manifest format.
+- `Handler` serves only manifest-listed files; `public/` files, the manifest, source maps, dotfiles, directory listings and prepared `.br`/`.gz` siblings are not served.
+- No CORS headers, CDN purge, upload, HTML rendering or CSP nonce creation.
+- No transitive SRI promise for JavaScript imports, and `<img>` cannot enforce an integrity attribute.
+- No descriptors or graph nodes.
+
+## Docs
+
+- [Home](https://concertalis.github.io/assets/): documentation home.
+- [Guide](https://concertalis.github.io/assets/guide/): usage, handler and deployment.
+- [Glossary](https://concertalis.github.io/assets/glossary/): terms used by the project.
+- [ADR 0001](https://concertalis.github.io/assets/adr/0001-public-contract/): the accepted public contract.
