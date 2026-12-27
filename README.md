@@ -79,6 +79,19 @@ For an embedded Vite build use `//go:embed all:dist` (plain `dist` skips the
 - It does not support Vite's development server, and it exports no descriptors
   or graph nodes.
 
+## Place in the ecosystem
+
+| | |
+|---|---|
+| Layer | web |
+| Umbrella milestone | M4 |
+| Ecosystem dependencies | `contracts` (allowed; not used) |
+| Optional adapters | none |
+| Used by | none |
+
+Every Concertalis component works without the framework distribution, an LLM,
+MCP, a network connection or telemetry.
+
 ## Verify
 
 Run `xdrun ci` for formatting, vet, lint, tests, build, security checks and the
