@@ -543,8 +543,9 @@ func (c *countingFS) Open(name string) (fs.File, error) {
 	return c.fsys.Open(name)
 }
 
+// Not parallel: runtime.MemStats counts the whole process, so tests running
+// at the same time would add their own memory to the measurement.
 func TestHandlerReadsOnceAndDoesNotAllocateFileSizePerRequest(t *testing.T) {
-	t.Parallel()
 	const size = 8 << 20
 	cfs := &countingFS{fsys: fstest.MapFS{
 		".vite/manifest.json": {Data: []byte(`{"big.js":{"file":"assets/big.js","isEntry":true}}`)},
